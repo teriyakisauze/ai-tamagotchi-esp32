@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "author": "Claude Code",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": -14.5, "left": 4.6, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_feed",
+      "top": 25.4,
+      "left": 288,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_play",
+      "top": 25.4,
+      "left": 374.4,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_sleep",
+      "top": 25.4,
+      "left": 460.8,
+      "attrs": { "color": "yellow" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 105.6,
+      "left": 230.4,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 90.35,
+      "left": 307.2,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 105.6,
+      "left": 384,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 271.94,
+      "left": -114.97,
+      "attrs": { "i2cAddress": "0x3c" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "esp:D2", "btn_feed:1.l", "green", [] ],
+    [ "esp:D4", "btn_play:1.l", "blue", [] ],
+    [ "esp:D5", "btn_sleep:1.l", "orange", [] ],
+    [ "btn_feed:2.l", "r1:1", "green", [] ],
+    [ "btn_play:2.l", "r2:1", "blue", [] ],
+    [ "btn_sleep:2.l", "r3:1", "orange", [] ],
+    [ "r1:2", "esp:3V3", "red", [] ],
+    [ "r2:2", "esp:3V3", "red", [] ],
+    [ "r3:2", "esp:3V3", "red", [] ],
+    [ "esp:GND", "btn_feed:2.r", "black", [] ],
+    [ "esp:GND", "btn_play:2.r", "black", [] ],
+    [ "esp:GND", "btn_sleep:2.r", "black", [] ],
+    [ "esp:3V3", "oled1:VCC", "red", [ "v0" ] ],
+    [ "oled1:GND", "esp:GND.1", "black", [ "v-182.4", "h105.6" ] ],
+    [ "oled1:SCL", "esp:D22", "gold", [ "v0" ] ],
+    [ "oled1:SDA", "esp:D21", "green", [ "v-144", "h38.47", "v-28.8" ] ]
+  ],
+  "dependencies": {}
+}
